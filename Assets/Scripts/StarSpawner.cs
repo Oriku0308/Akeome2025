@@ -31,7 +31,8 @@ public class StarSpawner : MonoBehaviour
             float randomX = Random.Range(_spawnAreaMinX, _spawnAreaMaxX);
             float randomY = Random.Range(_spawnAreaMinY, _spawnAreaMaxY);
             Vector3 spawnPosition = new Vector3(randomX, randomY, 0f);
-            Instantiate(_starPrefab, spawnPosition, Quaternion.identity);
+            Instantiate(_starPrefab, spawnPosition, Quaternion.identity).transform.parent = this.transform;
+
         }
     }
 }
